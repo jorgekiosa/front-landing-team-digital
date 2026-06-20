@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-900 text-bone font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-gold text-ink-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .heading {
+    @apply font-display text-4xl sm:text-6xl tracking-wide uppercase;
+  }
+  .eyebrow {
+    @apply text-gold text-sm tracking-[0.3em] uppercase mb-3;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-6 py-3 font-medium transition;
+  }
+  .btn-primary {
+    @apply btn bg-bone text-ink-900 hover:bg-white;
+  }
+  .btn-ghost {
+    @apply btn border border-ink-600 text-bone hover:border-gold hover:text-gold;
+  }
+}
+
+/* Vinheta de cinema sobre media */
+.cinema-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.75) 100%);
+  pointer-events: none;
+}
